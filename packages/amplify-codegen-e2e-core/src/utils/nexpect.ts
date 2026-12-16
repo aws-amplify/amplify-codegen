@@ -156,11 +156,11 @@ function chain(context: Context): ExecutionContext {
       return chain(context);
     },
 
-    wait: function (expectation: string | RegExp, callback?: (data: string) => void): ExecutionContext {
+    wait: function (expectation: string | RegExp, callback = (data: string) => {}): ExecutionContext {
       let _wait: ExecutionStep = {
         fn: (data) => {
           let val = testExpectation(data, expectation, context);
-          if (val === true && callback) {
+          if (val === true && typeof callback === 'function') {
             callback(data);
           }
           return val;

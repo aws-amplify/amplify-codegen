@@ -44,6 +44,10 @@
     "graphql-transformer-core": "^8.0.0"
   },
   "jest": {
+    "snapshotFormat": {
+      "escapeString": true,
+      "printBasicPrototype": true
+    },
     "collectCoverage": true,
     "coverageThreshold": {
       "global": {

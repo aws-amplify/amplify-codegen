@@ -1,8 +1,8 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`command - add without init should download introspection schema when api id 1`] = `
-{
-  "amplifyExtension": {
+Object {
+  "amplifyExtension": Object {
     "apiId": "MOCK_API_ID",
     "codeGenTarget": "TYPE_SCRIPT_OR_FLOW_OR_ANY_OTHER_LANGUAGE",
     "docsFilePath": "MOCK_DOCS_FILE_PATH",
@@ -11,7 +11,7 @@ exports[`command - add without init should download introspection schema when ap
     "generatedFileName": "API.TS",
     "region": "us-east-1",
   },
-  "excludes": [
+  "excludes": Array [
     "MOCK_EXCLUDE",
     "API.TS",
   ],
@@ -22,8 +22,8 @@ exports[`command - add without init should download introspection schema when ap
 `;
 
 exports[`command - add without init should read frontend and framework from options 1`] = `
-{
-  "amplifyExtension": {
+Object {
+  "amplifyExtension": Object {
     "apiId": "MOCK_API_ID",
     "codeGenTarget": "TYPE_SCRIPT_OR_FLOW_OR_ANY_OTHER_LANGUAGE",
     "docsFilePath": "MOCK_DOCS_FILE_PATH",
@@ -32,7 +32,7 @@ exports[`command - add without init should read frontend and framework from opti
     "generatedFileName": "API.TS",
     "region": "us-east-1",
   },
-  "excludes": [
+  "excludes": Array [
     "MOCK_EXCLUDE",
     "API.TS",
   ],
@@ -43,8 +43,8 @@ exports[`command - add without init should read frontend and framework from opti
 `;
 
 exports[`command - add without init should use existing schema if no api id 1`] = `
-{
-  "amplifyExtension": {
+Object {
+  "amplifyExtension": Object {
     "apiId": null,
     "codeGenTarget": "TYPE_SCRIPT_OR_FLOW_OR_ANY_OTHER_LANGUAGE",
     "docsFilePath": "MOCK_DOCS_FILE_PATH",
@@ -53,7 +53,7 @@ exports[`command - add without init should use existing schema if no api id 1`] 
     "generatedFileName": "API.TS",
     "region": "us-east-1",
   },
-  "excludes": [
+  "excludes": Array [
     "MOCK_EXCLUDE",
     "API.TS",
   ],
@@ -64,8 +64,8 @@ exports[`command - add without init should use existing schema if no api id 1`] 
 `;
 
 exports[`command - add without init should use region supplied when without init 1`] = `
-{
-  "amplifyExtension": {
+Object {
+  "amplifyExtension": Object {
     "apiId": "MOCK_API_ID",
     "codeGenTarget": "TYPE_SCRIPT_OR_FLOW_OR_ANY_OTHER_LANGUAGE",
     "docsFilePath": "MOCK_DOCS_FILE_PATH",
@@ -74,7 +74,7 @@ exports[`command - add without init should use region supplied when without init
     "generatedFileName": "API.TS",
     "region": "us-west-2",
   },
-  "excludes": [
+  "excludes": Array [
     "MOCK_EXCLUDE",
     "API.TS",
   ],

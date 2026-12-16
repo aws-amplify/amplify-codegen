@@ -69,6 +69,10 @@
     "definition": "lib/index.d.ts"
   },
   "jest": {
+    "snapshotFormat": {
+      "escapeString": true,
+      "printBasicPrototype": true
+    },
     "setupFiles": [
       "<rootDir>/src/polyfills.js"
     ],

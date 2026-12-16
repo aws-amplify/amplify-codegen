@@ -1,18 +1,18 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`AppSyncModelVisitor Other GraphQL types shoud support query, mutation and subscription types 1`] = `
-{
-  "echo": {
+Object {
+  "echo": Object {
     "baseType": "String",
-    "directives": [],
+    "directives": Array [],
     "isList": false,
     "isNullable": true,
     "name": "echo",
     "operationType": "query",
-    "parameters": [
-      {
+    "parameters": Array [
+      Object {
         "baseType": "String",
-        "directives": [],
+        "directives": Array [],
         "isList": false,
         "isNullable": true,
         "name": "msg",
@@ -21,17 +21,17 @@ exports[`AppSyncModelVisitor Other GraphQL types shoud support query, mutation a
     ],
     "type": "String",
   },
-  "echo2": {
+  "echo2": Object {
     "baseType": "Todo",
-    "directives": [],
+    "directives": Array [],
     "isList": false,
     "isNullable": true,
     "name": "echo2",
     "operationType": "query",
-    "parameters": [
-      {
+    "parameters": Array [
+      Object {
         "baseType": "ID",
-        "directives": [],
+        "directives": Array [],
         "isList": false,
         "isNullable": false,
         "name": "todoId",
@@ -40,28 +40,28 @@ exports[`AppSyncModelVisitor Other GraphQL types shoud support query, mutation a
     ],
     "type": "Todo",
   },
-  "echo3": {
+  "echo3": Object {
     "baseType": "Todo",
-    "directives": [],
+    "directives": Array [],
     "isList": true,
     "isListNullable": false,
     "isNullable": false,
     "name": "echo3",
     "operationType": "query",
-    "parameters": [],
+    "parameters": Array [],
     "type": "Todo",
   },
-  "echo4": {
+  "echo4": Object {
     "baseType": "Phone",
-    "directives": [],
+    "directives": Array [],
     "isList": false,
     "isNullable": true,
     "name": "echo4",
     "operationType": "query",
-    "parameters": [
-      {
+    "parameters": Array [
+      Object {
         "baseType": "String",
-        "directives": [],
+        "directives": Array [],
         "isList": false,
         "isNullable": true,
         "name": "number",
@@ -70,28 +70,28 @@ exports[`AppSyncModelVisitor Other GraphQL types shoud support query, mutation a
     ],
     "type": "Phone",
   },
-  "echo5": {
+  "echo5": Object {
     "baseType": "CustomUnion",
-    "directives": [],
+    "directives": Array [],
     "isList": true,
     "isListNullable": false,
     "isNullable": false,
     "name": "echo5",
     "operationType": "query",
-    "parameters": [],
+    "parameters": Array [],
     "type": "CustomUnion",
   },
-  "echo6": {
+  "echo6": Object {
     "baseType": "String",
-    "directives": [],
+    "directives": Array [],
     "isList": false,
     "isNullable": false,
     "name": "echo6",
     "operationType": "query",
-    "parameters": [
-      {
+    "parameters": Array [
+      Object {
         "baseType": "CustomInput",
-        "directives": [],
+        "directives": Array [],
         "isList": false,
         "isNullable": true,
         "name": "customInput",
@@ -100,36 +100,36 @@ exports[`AppSyncModelVisitor Other GraphQL types shoud support query, mutation a
     ],
     "type": "String",
   },
-  "echo7": {
+  "echo7": Object {
     "baseType": "ICustom",
-    "directives": [],
+    "directives": Array [],
     "isList": true,
     "isListNullable": false,
     "isNullable": true,
     "name": "echo7",
     "operationType": "query",
-    "parameters": [],
+    "parameters": Array [],
     "type": "ICustom",
   },
-  "getAllTodo": {
+  "getAllTodo": Object {
     "baseType": "String",
-    "directives": [],
+    "directives": Array [],
     "isList": false,
     "isNullable": true,
     "name": "getAllTodo",
     "operationType": "query",
-    "parameters": [
-      {
+    "parameters": Array [
+      Object {
         "baseType": "String",
-        "directives": [],
+        "directives": Array [],
         "isList": false,
         "isNullable": true,
         "name": "msg",
         "type": "String",
       },
-      {
+      Object {
         "baseType": "CustomInput",
-        "directives": [],
+        "directives": Array [],
         "isList": false,
         "isNullable": true,
         "name": "input",
@@ -142,18 +142,18 @@ exports[`AppSyncModelVisitor Other GraphQL types shoud support query, mutation a
 `;
 
 exports[`AppSyncModelVisitor Other GraphQL types shoud support query, mutation and subscription types 2`] = `
-{
-  "mutate": {
+Object {
+  "mutate": Object {
     "baseType": "Todo",
-    "directives": [],
+    "directives": Array [],
     "isList": false,
     "isNullable": true,
     "name": "mutate",
     "operationType": "mutation",
-    "parameters": [
-      {
+    "parameters": Array [
+      Object {
         "baseType": "String",
-        "directives": [],
+        "directives": Array [],
         "isList": true,
         "isListNullable": false,
         "isNullable": false,
@@ -167,19 +167,19 @@ exports[`AppSyncModelVisitor Other GraphQL types shoud support query, mutation a
 `;
 
 exports[`AppSyncModelVisitor Other GraphQL types shoud support query, mutation and subscription types 3`] = `
-{
-  "onMutate": {
+Object {
+  "onMutate": Object {
     "baseType": "Todo",
-    "directives": [],
+    "directives": Array [],
     "isList": true,
     "isListNullable": true,
     "isNullable": false,
     "name": "onMutate",
     "operationType": "subscription",
-    "parameters": [
-      {
+    "parameters": Array [
+      Object {
         "baseType": "String",
-        "directives": [],
+        "directives": Array [],
         "isList": false,
         "isNullable": true,
         "name": "msg",
@@ -192,28 +192,28 @@ exports[`AppSyncModelVisitor Other GraphQL types shoud support query, mutation a
 `;
 
 exports[`AppSyncModelVisitor Other GraphQL types should support input types 1`] = `
-{
-  "CustomInput": {
-    "inputValues": [
-      {
+Object {
+  "CustomInput": Object {
+    "inputValues": Array [
+      Object {
         "baseType": "String",
-        "directives": [],
+        "directives": Array [],
         "isList": false,
         "isNullable": false,
         "name": "customField1",
         "type": "String",
       },
-      {
+      Object {
         "baseType": "BillingSource",
-        "directives": [],
+        "directives": Array [],
         "isList": false,
         "isNullable": true,
         "name": "customField2",
         "type": "BillingSource",
       },
-      {
+      Object {
         "baseType": "NestedInput",
-        "directives": [],
+        "directives": Array [],
         "isList": false,
         "isNullable": false,
         "name": "customField3",
@@ -223,11 +223,11 @@ exports[`AppSyncModelVisitor Other GraphQL types should support input types 1`] 
     "name": "CustomInput",
     "type": "input",
   },
-  "NestedInput": {
-    "inputValues": [
-      {
+  "NestedInput": Object {
+    "inputValues": Array [
+      Object {
         "baseType": "String",
-        "directives": [],
+        "directives": Array [],
         "isList": false,
         "isNullable": false,
         "name": "content",
@@ -241,50 +241,50 @@ exports[`AppSyncModelVisitor Other GraphQL types should support input types 1`] 
 `;
 
 exports[`AppSyncModelVisitor Other GraphQL types should support interface types 1`] = `
-{
-  "ICustom": {
-    "fields": [
-      {
+Object {
+  "ICustom": Object {
+    "fields": Array [
+      Object {
         "baseType": "String",
-        "directives": [],
+        "directives": Array [],
         "isList": false,
         "isNullable": false,
         "name": "firstName",
-        "parameters": [],
+        "parameters": Array [],
         "type": "String",
       },
-      {
+      Object {
         "baseType": "String",
-        "directives": [],
+        "directives": Array [],
         "isList": false,
         "isNullable": true,
         "name": "lastName",
-        "parameters": [],
+        "parameters": Array [],
         "type": "String",
       },
-      {
+      Object {
         "baseType": "INestedCustom",
-        "directives": [],
+        "directives": Array [],
         "isList": true,
         "isListNullable": false,
         "isNullable": false,
         "name": "birthdays",
-        "parameters": [],
+        "parameters": Array [],
         "type": "INestedCustom",
       },
     ],
     "name": "ICustom",
     "type": "interface",
   },
-  "INestedCustom": {
-    "fields": [
-      {
+  "INestedCustom": Object {
+    "fields": Array [
+      Object {
         "baseType": "AWSDate",
-        "directives": [],
+        "directives": Array [],
         "isList": false,
         "isNullable": false,
         "name": "birthDay",
-        "parameters": [],
+        "parameters": Array [],
         "type": "AWSDate",
       },
     ],
@@ -295,11 +295,11 @@ exports[`AppSyncModelVisitor Other GraphQL types should support interface types 
 `;
 
 exports[`AppSyncModelVisitor Other GraphQL types should support union types 1`] = `
-{
-  "CustomUnion": {
+Object {
+  "CustomUnion": Object {
     "name": "CustomUnion",
     "type": "union",
-    "typeNames": [
+    "typeNames": Array [
       "Todo",
       "Phone",
     ],

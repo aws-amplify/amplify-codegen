@@ -60,6 +60,10 @@
     "access": "public"
   },
   "jest": {
+    "snapshotFormat": {
+      "escapeString": true,
+      "printBasicPrototype": true
+    },
     "transform": {
       "^.+\\.tsx?$": [
         "ts-jest",
