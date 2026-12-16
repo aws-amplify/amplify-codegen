@@ -19,7 +19,7 @@
   "scripts": {
     "build": "tsc && yarn check-codegen-version",
     "watch": "tsc -w",
-    "test": "jest --coverage --coverageReporters=clover --coverageReporters=text",
+    "test": "jest",
     "test-watch": "jest --watch",
     "extract-api": "ts-node ../../scripts/extract-api.ts",
     "check-codegen-version": "bash ./scripts/check-codegen-version.sh"
@@ -55,6 +55,7 @@
         }
       ]
     },
+    "collectCoverage": true,
     "collectCoverageFrom": [
       "src/**/*.ts",
       "!src/__tests__/**/*.ts",
@@ -67,6 +68,10 @@
         "lines": 90
       }
     },
+    "coverageReporters": [
+      "clover",
+      "text"
+    ],
     "testRegex": "(src/__tests__/.*.test.ts)$",
     "moduleFileExtensions": [
       "js",

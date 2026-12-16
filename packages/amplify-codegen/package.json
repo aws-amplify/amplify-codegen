@@ -16,7 +16,7 @@
     "aws"
   ],
   "scripts": {
-    "test": "jest --coverage --coverageReporters=clover --coverageReporters=text",
+    "test": "jest",
     "test-watch": "jest --watch",
     "extract-api": "ts-node ../../scripts/extract-api.ts"
   },
@@ -44,6 +44,7 @@
     "graphql-transformer-core": "^8.0.0"
   },
   "jest": {
+    "collectCoverage": true,
     "coverageThreshold": {
       "global": {
         "branches": 54,
@@ -51,6 +52,10 @@
         "lines": 72
       }
     },
+    "coverageReporters": [
+      "clover",
+      "text"
+    ],
     "testEnvironmentOptions": {
       "url": "http://localhost"
     },

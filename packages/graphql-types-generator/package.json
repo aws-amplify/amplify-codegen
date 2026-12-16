@@ -30,7 +30,7 @@
     "clean": "rimraf lib",
     "build": "tsc",
     "watch": "tsc -w",
-    "test": "jest --coverage --coverageReporters=clover --coverageReporters=text",
+    "test": "jest",
     "test:smoke": "npm install && npm run build && rimraf node_modules && npm install --prod && node ./lib/cli.js && echo 'Smoke Test Passed'",
     "extract-api": "ts-node ../../scripts/extract-api.ts"
   },
@@ -72,6 +72,7 @@
     "setupFiles": [
       "<rootDir>/src/polyfills.js"
     ],
+    "collectCoverage": true,
     "coverageThreshold": {
       "global": {
         "branches": 79,
@@ -79,6 +80,10 @@
         "lines": 80
       }
     },
+    "coverageReporters": [
+      "clover",
+      "text"
+    ],
     "testEnvironmentOptions": {
       "url": "http://localhost"
     },

@@ -25,7 +25,7 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "jest --coverage --coverageReporters=clover --coverageReporters=text",
+    "test": "jest",
     "test-watch": "jest --watch",
     "build": "tsc",
     "watch": "tsc -w",
@@ -56,6 +56,7 @@
       "url": "http://localhost"
     },
     "testRegex": "(src/__tests__/.*|(\\.|/)(test|spec))\\.(jsx?|tsx?)$",
+    "collectCoverage": true,
     "collectCoverageFrom": [
       "src/**/*.ts"
     ],
@@ -66,6 +67,10 @@
         "lines": 80
       }
     },
+    "coverageReporters": [
+      "clover",
+      "text"
+    ],
     "moduleFileExtensions": [
       "ts",
       "tsx",

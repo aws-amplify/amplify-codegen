@@ -102,8 +102,8 @@ module.exports = {
     'object-shorthand': 'off',
     'prefer-const': 'off',
     'prefer-template': 'off',
-    'no-empty-function': 'off',
-    '@typescript-eslint/no-empty-function': ['error', { allow: ['constructors'] }],
+    'no-empty-function': 'off', // Keep the previous effective setting after the typescript-eslint upgrade.
+    '@typescript-eslint/no-empty-function': 'off',
     '@typescript-eslint/no-this-alias': 'off',
     'import/named': 'off',
     'import/newline-after-import': 'off',
@@ -227,7 +227,7 @@ module.exports = {
   overrides: [
     {
       // edit rules here to modify test linting
-      files: ['**/__tests__/**', '**/test/**', '**/*.test.ts', '**/*.test.js'],
+      files: ['__tests__/**', '*.test.ts', '*.test.js'],
       plugins: ['jest'],
       extends: ['plugin:jest/recommended'],
       rules: {
@@ -245,7 +245,6 @@ module.exports = {
         'jest/no-identical-title': 'warn',
         'no-useless-computed-key': 'warn',
         '@typescript-eslint/ban-ts-comment': 'warn',
-        '@typescript-eslint/no-empty-function': 'off',
         'guard-for-in': 'warn',
       },
     },

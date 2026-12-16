@@ -21,7 +21,7 @@
     "build": "yarn generate-schemas && yarn generate-standalone-validation-function && tsc",
     "watch": "tsc -w",
     "test-watch": "jest --watch",
-    "test": "jest --coverage --coverageReporters=clover --coverageReporters=text",
+    "test": "jest",
     "generate-schemas": "ts-node ./scripts/generateSchemas.ts --overwrite",
     "generate-standalone-validation-function": "ts-node ./scripts/generateStandaloneValidationFunction.ts",
     "extract-api": "ts-node ../../scripts/extract-api.ts"
@@ -68,6 +68,7 @@
         }
       ]
     },
+    "collectCoverage": true,
     "collectCoverageFrom": [
       "src/**/*.ts"
     ],
@@ -78,6 +79,10 @@
         "lines": 80
       }
     },
+    "coverageReporters": [
+      "clover",
+      "text"
+    ],
     "testRegex": "(src/__tests__/.*.test.ts)$",
     "moduleFileExtensions": [
       "ts",
