@@ -8,7 +8,7 @@ describe('Validation', () => {
 
     const document = loadAndMergeQueryDocuments(inputPaths);
     // the document of type `DocumentNode` produced depends on the underlying OS and is hard to read.
-    expect(document).toBeDefined;
+    expect(document).toBeDefined();
   });
   test(`should throw when a file has invalid gql snippets`, () => {
     const inputPaths = [path.join(__dirname, '.', 'fixtures', 'misc', 'invalid-gqlQueries.js')];
