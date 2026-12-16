@@ -44,10 +44,21 @@
     "access": "public"
   },
   "jest": {
-    "transform": {
-      "^.+\\.tsx?$": "ts-jest"
+    "snapshotFormat": {
+      "escapeString": true,
+      "printBasicPrototype": true
     },
-    "testURL": "http://localhost",
+    "transform": {
+      "^.+\\.tsx?$": [
+        "ts-jest",
+        {
+          "diagnostics": false
+        }
+      ]
+    },
+    "testEnvironmentOptions": {
+      "url": "http://localhost"
+    },
     "testRegex": "(src/__tests__/.*|(\\.|/)(test|spec))\\.(jsx?|tsx?)$",
     "collectCoverage": true,
     "collectCoverageFrom": [
@@ -70,11 +81,6 @@
       "js",
       "jsx",
       "node"
-    ],
-    "globals": {
-      "ts-jest": {
-        "diagnostics": false
-      }
-    }
+    ]
   }
 }

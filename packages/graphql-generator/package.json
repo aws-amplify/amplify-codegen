@@ -47,8 +47,17 @@
     "access": "public"
   },
   "jest": {
+    "snapshotFormat": {
+      "escapeString": true,
+      "printBasicPrototype": true
+    },
     "transform": {
-      "^.+\\.tsx?$": "ts-jest"
+      "^.+\\.tsx?$": [
+        "ts-jest",
+        {
+          "diagnostics": false
+        }
+      ]
     },
     "collectCoverage": true,
     "collectCoverageFrom": [
@@ -68,11 +77,6 @@
       "text"
     ],
     "testRegex": "(src/__tests__/.*.test.ts)$",
-    "globals": {
-      "ts-jest": {
-        "diagnostics": false
-      }
-    },
     "moduleFileExtensions": [
       "js",
       "ts"
