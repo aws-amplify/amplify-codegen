@@ -25,7 +25,7 @@ import {
 } from '../configs/dart-config';
 import { generateLicense } from '../utils/generateLicense';
 import { GraphQLSchema } from 'graphql';
-import { DART_SCALAR_MAP } from '../scalars';
+import { DART_DEFAULT_SCALARS } from '../scalars';
 import { pascalCase } from 'change-case';
 
 export interface RawAppSyncModelDartConfig extends RawAppSyncModelConfig {}
@@ -39,7 +39,7 @@ export class AppSyncModelDartVisitor<
     schema: GraphQLSchema,
     rawConfig: TRawConfig,
     additionalConfig: Partial<TPluginConfig>,
-    defaultScalars: NormalizedScalarsMap = DART_SCALAR_MAP,
+    defaultScalars: NormalizedScalarsMap = DART_DEFAULT_SCALARS,
   ) {
     super(schema, rawConfig, additionalConfig, defaultScalars);
   }

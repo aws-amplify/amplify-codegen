@@ -307,7 +307,7 @@ export class AppSyncModelVisitor<
   ) {
     super(rawConfig, {
       ...additionalConfig,
-      scalars: buildScalars(_schema, rawConfig.scalars || '', defaultScalars),
+      scalars: buildScalars(_schema, rawConfig.scalars || {}, defaultScalars),
       target: rawConfig.target,
       isDataStoreEnabled: rawConfig.isDataStoreEnabled,
       isTimestampFieldsAdded: rawConfig.isTimestampFieldsAdded,

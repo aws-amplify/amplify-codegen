@@ -1,7 +1,8 @@
 import { NormalizedScalarsMap } from '@graphql-codegen/visitor-plugin-common';
 import { AMPLIFY_CORE_PREFIX } from '../configs/dart-config';
 
-const createScalarMap = (scalarTypes: Record<string, string>): NormalizedScalarsMap => {
+// The visitor defaults require separate input/output types. Keep preset values as strings.
+const normalizeScalarMap = (scalarTypes: Record<string, string>): NormalizedScalarsMap => {
   const normalizedScalars: NormalizedScalarsMap = {};
   Object.entries(scalarTypes).forEach(([scalarName, scalarType]) => {
     normalizedScalars[scalarName] = {
@@ -12,7 +13,7 @@ const createScalarMap = (scalarTypes: Record<string, string>): NormalizedScalars
   return normalizedScalars;
 };
 
-export const JAVA_SCALAR_MAP: NormalizedScalarsMap = createScalarMap({
+export const JAVA_SCALAR_MAP: Record<string, string> = {
   ID: 'String',
   String: 'String',
   Int: 'Integer',
@@ -27,7 +28,7 @@ export const JAVA_SCALAR_MAP: NormalizedScalarsMap = createScalarMap({
   AWSURL: 'String',
   AWSPhone: 'String',
   AWSIPAddress: 'String',
-});
+};
 
 // Package that needs to be imported when using the types
 export const JAVA_TYPE_IMPORT_MAP: Record<string, string> = {
@@ -37,7 +38,7 @@ export const JAVA_TYPE_IMPORT_MAP: Record<string, string> = {
   'Temporal.Timestamp': 'com.amplifyframework.core.model.temporal.Temporal',
 };
 
-export const SWIFT_SCALAR_MAP: NormalizedScalarsMap = createScalarMap({
+export const SWIFT_SCALAR_MAP: Record<string, string> = {
   ID: 'String',
   String: 'String',
   Int: 'Int',
@@ -52,9 +53,9 @@ export const SWIFT_SCALAR_MAP: NormalizedScalarsMap = createScalarMap({
   AWSURL: 'String',
   AWSPhone: 'String',
   AWSIPAddress: 'String',
-});
+};
 
-export const TYPESCRIPT_SCALAR_MAP: NormalizedScalarsMap = createScalarMap({
+export const TYPESCRIPT_SCALAR_MAP: Record<string, string> = {
   ID: 'string',
   String: 'string',
   Int: 'number',
@@ -69,9 +70,9 @@ export const TYPESCRIPT_SCALAR_MAP: NormalizedScalarsMap = createScalarMap({
   AWSURL: 'string',
   AWSPhone: 'string',
   AWSIPAddress: 'string',
-});
+};
 
-export const METADATA_SCALAR_MAP: NormalizedScalarsMap = createScalarMap({
+export const METADATA_SCALAR_MAP: Record<string, string> = {
   ID: 'ID',
   Boolean: 'Boolean',
   String: 'String',
@@ -86,9 +87,9 @@ export const METADATA_SCALAR_MAP: NormalizedScalarsMap = createScalarMap({
   Int: 'Int',
   Float: 'Float',
   AWSTimestamp: 'AWSTimestamp',
-});
+};
 
-export const DART_SCALAR_MAP: NormalizedScalarsMap = createScalarMap({
+export const DART_SCALAR_MAP: Record<string, string> = {
   ID: 'String',
   String: 'String',
   Int: 'int',
@@ -103,4 +104,7 @@ export const DART_SCALAR_MAP: NormalizedScalarsMap = createScalarMap({
   AWSURL: 'String',
   AWSPhone: 'String',
   AWSIPAddress: 'String',
-});
+};
+
+export const DART_DEFAULT_SCALARS = normalizeScalarMap(DART_SCALAR_MAP);
+export const SWIFT_DEFAULT_SCALARS = normalizeScalarMap(SWIFT_SCALAR_MAP);
