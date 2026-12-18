@@ -3,9 +3,10 @@
   "version": "0.1.0",
   "description": "amplify-codegen",
   "scripts": {
-    "test-changed": "lerna run test --since main",
-    "test": "lerna run test",
-    "test-ci": "node scripts/check-immutable.js && lerna run test --concurrency 1 -- --ci -i",
+    "check-immutable": "node scripts/check-immutable.js && jest --runInBand --config scripts/jest.config.js",
+    "test-changed": "yarn check-immutable && lerna run test --since main",
+    "test": "yarn check-immutable && lerna run test",
+    "test-ci": "yarn check-immutable && lerna run test --concurrency 1 -- --ci -i",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx --quiet",
     "lint-fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
     "clean": "lerna run clean && lerna exec yarn rimraf tsconfig.tsbuildinfo && lerna clean --yes && yarn rimraf node_modules",
