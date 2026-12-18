@@ -4,6 +4,7 @@
   "description": "amplify-codegen",
   "scripts": {
     "check-immutable": "node scripts/check-immutable.js && jest --runInBand --config scripts/jest.config.js",
+    "test:packed-types": "bash scripts/test-packed-types.sh",
     "test-changed": "yarn check-immutable && lerna run test --since main",
     "test": "yarn check-immutable && lerna run test",
     "test-ci": "yarn check-immutable && lerna run test --concurrency 1 -- --ci -i",
