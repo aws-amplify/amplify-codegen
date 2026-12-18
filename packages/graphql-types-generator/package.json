@@ -87,7 +87,7 @@
     "testMatch": [
       "**/test/**/*.(js|ts)",
       "**/test/*.(js|ts)",
-      "<rootDir>/src/flow-modern/__tests__/*.ts"
+      "<rootDir>/src/flow-modern/__tests__/*.test.ts"
     ],
     "testPathIgnorePatterns": [
       "<rootDir>/node_modules/",
