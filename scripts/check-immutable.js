@@ -3,6 +3,9 @@ const path = require('path');
 const { parse } = require('@yarnpkg/lockfile');
 
 // GHSA-v56q-mh7h-f735 raises the minimum for all three majors beyond GHSA-wf6x-7x77-mvgw.
+// This check covers this workspace's yarn.lock. New majors require review.
+// When the supported majors or advisory floors change, update IMMUTABLE_MINIMUMS
+// and the boundary cases in check-immutable.test.js, then run yarn check-immutable.
 const IMMUTABLE_MINIMUMS = { 3: '3.8.4', 4: '4.3.9', 5: '5.1.8' };
 
 function checkImmutable(source) {
