@@ -28,6 +28,33 @@ import { GraphQLSchema } from 'graphql';
 import { DART_DEFAULT_SCALARS } from '../scalars';
 import { pascalCase } from 'change-case';
 
+// Scalar overrides can share a Dart type. Primitives need no temporal methods,
+// and a custom class can represent both a formatted date and epoch seconds.
+function scalarConversion(graphqlType: string, dartType: string) {
+  switch (dartType) {
+    case 'int':
+    case 'double':
+      return dartType;
+    case 'String':
+    case 'bool':
+    case 'num':
+    case 'Object':
+    case 'dynamic':
+      return 'identity';
+  }
+
+  switch (graphqlType) {
+    case 'AWSDate':
+    case 'AWSTime':
+    case 'AWSDateTime':
+      return 'formatted';
+    case 'AWSTimestamp':
+      return 'seconds';
+    default:
+      return 'identity';
+  }
+}
+
 export interface RawAppSyncModelDartConfig extends RawAppSyncModelConfig {}
 
 export interface ParsedAppSyncModelDartConfig extends ParsedAppSyncModelConfig {}
@@ -609,17 +636,12 @@ export class AppSyncModelDartVisitor<
             }
           } else {
             const fieldNativeType = this.getNativeType(field);
-            switch (fieldNativeType) {
-              case 'String':
-                toStringVal = `"$${fieldName}"`;
-                break;
-              case this.getScalarType('AWSDate'):
-              case this.getScalarType('AWSTime'):
-              case this.getScalarType('AWSDateTime'):
-                toStringVal = `(${fieldName} != null ? ${fieldName}!.format() : "null")`;
-                break;
-              default:
-                toStringVal = `(${fieldName} != null ? ${fieldName}!.toString() : "null")`;
+            if (fieldNativeType === 'String') {
+              toStringVal = `"$${fieldName}"`;
+            } else if (!field.isList && scalarConversion(field.type, fieldNativeType) === 'formatted') {
+              toStringVal = `(${fieldName} != null ? ${fieldName}!.format() : "null")`;
+            } else {
+              toStringVal = `(${fieldName} != null ? ${fieldName}!.toString() : "null")`;
             }
           }
           if (index !== fields.length - 1) {
@@ -767,32 +789,30 @@ export class AppSyncModelDartVisitor<
           }
           //regular type
           const fieldNativeType = this.getNativeType({ ...field, isList: false });
-          switch (fieldNativeType) {
-            case this.getScalarType('AWSDate'):
-            case this.getScalarType('AWSTime'):
-            case this.getScalarType('AWSDateTime'):
+          switch (scalarConversion(field.type, fieldNativeType)) {
+            case 'formatted':
               return field.isList
                 ? `${fieldName} = (json['${varName}'] as ${this.getNullableTypeStr(
                     'List',
                   )})?.map((e) => ${fieldNativeType}.fromString(e)).toList()`
                 : `${fieldName} = json['${varName}'] != null ? ${fieldNativeType}.fromString(json['${varName}']) : null`;
-            case this.getScalarType('AWSTimestamp'):
+            case 'seconds':
               return field.isList
                 ? `${fieldName} = (json['${varName}'] as ${this.getNullableTypeStr(
                     'List',
                   )})?.map((e) => ${fieldNativeType}.fromSeconds(e)).toList()`
                 : `${fieldName} = json['${varName}'] != null ? ${fieldNativeType}.fromSeconds(json['${varName}']) : null`;
-            case this.getScalarType('Int'):
+            case 'int':
               return field.isList
                 ? `${fieldName} = (json['${varName}'] as ${this.getNullableTypeStr('List')})?.map((e) => (e as num).toInt()).toList()`
                 : `${fieldName} = (json['${varName}'] as ${this.getNullableTypeStr('num')})?.toInt()`;
-            case this.getScalarType('Float'):
+            case 'double':
               return field.isList
                 ? `${fieldName} = (json['${varName}'] as ${this.getNullableTypeStr('List')})?.map((e) => (e as num).toDouble()).toList()`
                 : `${fieldName} = (json['${varName}'] as ${this.getNullableTypeStr('num')})?.toDouble()`;
             default:
               return field.isList
-                ? `${fieldName} = json['${varName}']?.cast<${this.getNativeType({ ...field, isList: false })}>()`
+                ? `${fieldName} = json['${varName}']?.cast<${fieldNativeType}>()`
                 : `${fieldName} = json['${varName}']`;
           }
         })
@@ -824,12 +844,10 @@ export class AppSyncModelDartVisitor<
           return `'${varName}': ${DART_AMPLIFY_CORE_TYPES.enumToString}(${fieldName})`;
         }
         const fieldNativeType = this.getNativeType({ ...field, isList: false });
-        switch (fieldNativeType) {
-          case this.getScalarType('AWSDate'):
-          case this.getScalarType('AWSTime'):
-          case this.getScalarType('AWSDateTime'):
+        switch (scalarConversion(field.type, fieldNativeType)) {
+          case 'formatted':
             return field.isList ? `'${varName}': ${fieldName}?.map((e) => e.format()).toList()` : `'${varName}': ${fieldName}?.format()`;
-          case this.getScalarType('AWSTimestamp'):
+          case 'seconds':
             return field.isList
               ? `'${varName}': ${fieldName}?.map((e) => e.toSeconds()).toList()`
               : `'${varName}': ${fieldName}?.toSeconds()`;
