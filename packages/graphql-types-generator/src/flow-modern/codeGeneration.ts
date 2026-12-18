@@ -199,10 +199,7 @@ export class FlowAPIGenerator extends FlowGenerator {
 
       let res;
       if (field.selectionSet) {
-        const annotationName = field.type instanceof GraphQLNonNull ? this.scopeName(this.scopeStack) : `?${this.scopeName(this.scopeStack)}`;
-        const genericAnnotation = this.annotationFromName(annotationName);
-
-        res = this.handleFieldSelectionSetValue(annotationName, genericAnnotation, field);
+        res = this.handleFieldSelectionSetValue(field);
       } else {
         res = this.handleFieldValue(field, variant);
       }
@@ -212,8 +209,9 @@ export class FlowAPIGenerator extends FlowGenerator {
     });
   }
 
-  private handleFieldSelectionSetValue(annotationName: string, genericAnnotation: t.GenericTypeAnnotation, field: Field) {
+  private handleFieldSelectionSetValue(field: Field) {
     const { selectionSet } = field;
+    const name = this.scopeName(this.scopeStack);
 
     const typeCase = this.getTypeCasesForSelectionSet(selectionSet as SelectionSet);
     const variants = typeCase.exhaustiveVariants;
@@ -222,7 +220,7 @@ export class FlowAPIGenerator extends FlowGenerator {
     if (variants.length === 1) {
       const variant = variants[0];
       const properties = this.getPropertiesForVariant(variant);
-      exportedTypeAlias = this.exportDeclaration(this.typeAliasObject(this.scopeName(this.scopeStack), properties));
+      exportedTypeAlias = this.exportDeclaration(this.typeAliasObject(name, properties));
     } else {
       const propertySets = variants.map(variant => {
         this.scopeStackPush(variant.possibleTypes[0].toString());
@@ -231,15 +229,16 @@ export class FlowAPIGenerator extends FlowGenerator {
         return properties;
       });
 
-      exportedTypeAlias = this.exportDeclaration(this.typeAliasObjectUnion(annotationName, propertySets));
+      exportedTypeAlias = this.exportDeclaration(this.typeAliasObjectUnion(name, propertySets));
     }
 
     this.printer.enqueue(exportedTypeAlias);
 
+    const annotation = this.annotationFromScopeStack(this.scopeStack);
     return {
       name: field.alias ? field.alias : field.name,
       description: field.description,
-      annotation: genericAnnotation,
+      annotation: field.type instanceof GraphQLNonNull ? annotation : t.nullableTypeAnnotation(annotation),
     };
   }
 

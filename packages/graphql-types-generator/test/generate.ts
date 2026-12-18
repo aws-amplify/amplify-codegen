@@ -95,3 +95,26 @@ test('references each concrete fragment type by its scoped name in the Flow unio
   expect(output).toContain('export type Detail_Human =');
   expect(output).toContain('export type Detail = Detail_Droid | Detail_Human;');
 });
+
+test('Flow marks a nullable union on the field reference and keeps both declaration names valid', () => {
+  const sdl = `
+    type Query { optional: Result required: Result! }
+    union Result = User | Team
+    type User { name: String! }
+    type Team { members: Int! }
+  `;
+  const query = new Source(
+    `query Search {
+      match: optional { ... on User { name } ... on Team { members } }
+      required { ... on User { name } ... on Team { members } }
+    }`,
+    'search.graphql',
+  );
+  const files = generateFromString(sdl, false, [query], 'flow-modern', false, {});
+  const output = files[join('__generated__', 'Search.js')];
+
+  expect(output).toContain('export type Search_match =');
+  expect(output).toContain('export type Search_required =');
+  expect(output).toContain('match: ?Search_match');
+  expect(output).toContain('required: Search_required');
+});

@@ -122,11 +122,7 @@ export class FlowGenerator {
     return scope.join('_');
   }
 
-  public annotationFromName(name: string): t.GenericTypeAnnotation {
-    return t.genericTypeAnnotation(t.identifier(name));
-  }
-
   public annotationFromScopeStack(scope: string[]): t.GenericTypeAnnotation {
-    return this.annotationFromName(this.scopeName(scope));
+    return t.genericTypeAnnotation(t.identifier(this.scopeName(scope)));
   }
 }
