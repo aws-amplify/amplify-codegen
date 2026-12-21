@@ -28,7 +28,8 @@ application's TypeScript configuration.
 If you have an existing lockfile, refresh the Immutable dependency used by
 `@ardatan/relay-compiler` 13. Relay 13.0.1 accepts `immutable@^5.1.5`, so a
 plugin upgrade can retain 5.1.5 through 5.1.7. Check the Relay 13 path with
-`npm ls @ardatan/relay-compiler immutable --all` or `yarn why immutable`.
+`npm ls @ardatan/relay-compiler immutable --all`. With Yarn Classic, use
+`yarn why immutable` and `yarn list --pattern 'relay-compiler|immutable'`.
 Verify that Relay 13 resolves to Immutable 5.1.8 or later in the 5.x line.
 Review any application pins or overrides that prevent the update. Other
 Relay versions can require a different major of Immutable.

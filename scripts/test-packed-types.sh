@@ -29,11 +29,16 @@ check_consumer() (
   npm install --ignore-scripts --no-audit --no-fund --no-package-lock \
     typescript@5.2.2 graphql@15.11.0 "$plugin" "$@"
   if [[ "$name" == wrapper ]]; then
+    # Installing the plugin explicitly can mask a missing wrapper dependency.
     # A nested registry copy would silently test the wrong plugin.
     node -e '
-      const fromWrapper = require("module").createRequire(require.resolve("@aws-amplify/graphql-generator"));
+      const assert = require("assert");
+      const wrapper = "@aws-amplify/graphql-generator";
+      const fromWrapper = require("module").createRequire(require.resolve(wrapper));
       const plugin = "@aws-amplify/appsync-modelgen-plugin";
-      require("assert").strictEqual(fromWrapper.resolve(plugin), require.resolve(plugin));
+      const { dependencies } = require(wrapper + "/package.json");
+      assert.ok(dependencies[plugin], "The wrapper must declare " + plugin);
+      assert.strictEqual(fromWrapper.resolve(plugin), require.resolve(plugin));
     '
   fi
   echo "Checking $name declarations"
