@@ -23,11 +23,26 @@ This applies to projects importing this plugin or the generator wrapper's
 declarations. Generating model files alone does not require changing the
 application's TypeScript configuration.
 
+## Upgrading the plugin
+
+If you have an existing lockfile, refresh the Immutable dependency used by
+`@ardatan/relay-compiler` 13. Relay 13.0.1 accepts `immutable@^5.1.5`, so a
+plugin upgrade can retain 5.1.5 through 5.1.7. Check the Relay 13 path with
+`npm ls @ardatan/relay-compiler immutable --all` or `yarn why immutable`.
+Verify that Relay 13 resolves to Immutable 5.1.8 or later in the 5.x line.
+Review any application pins or overrides that prevent the update. Other
+Relay versions can require a different major of Immutable.
+
+A declared custom scalar without a mapping still falls back to `any` in
+TypeScript. Looking up a name absent from the scalar table now throws
+`Unknown scalar <name>`.
+
 ## Checking the packages
 
 From the repository root, run `yarn build` followed by `yarn test:packed-types`.
-The check installs local npm tarballs into temporary projects and needs registry
-access or a populated npm cache. The direct plugin fixture supplies
+Linux CI runs the same check after the unit tests. It installs local npm
+tarballs into temporary projects and needs registry access or a populated npm
+cache. The direct plugin fixture supplies
 `@graphql-tools/apollo-engine-loader` for the type import in
 `@graphql-codegen/plugin-helpers`. The wrapper declares its own loader dependency.
 A standalone plugin installation with just GraphQL can still report a missing
