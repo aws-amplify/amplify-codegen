@@ -1,4 +1,4 @@
-const NodeEnvironment = require('jest-environment-node');
+const { TestEnvironment: NodeEnvironment } = require('jest-environment-node');
 
 class CLIEnvironment extends NodeEnvironment {
   constructor(config, context) {
@@ -39,17 +39,13 @@ class CLIEnvironment extends NodeEnvironment {
   }
 
   async teardown() {
-    if (this.context.global.addCLITestRunnerLogs) {
+    if (this.global.addCLITestRunnerLogs) {
       const result = this.cliExecutionLogs.children.find(log => log.type === 'describe' && log.name === 'ROOT_DESCRIBE_BLOCK');
       if (result) {
-        this.context.global.addCLITestRunnerLogs(result);
+        this.global.addCLITestRunnerLogs(result);
       }
     }
     await super.teardown();
-  }
-
-  runScript(script) {
-    return super.runScript(script);
   }
 
   handleTestEvent(event, state) {

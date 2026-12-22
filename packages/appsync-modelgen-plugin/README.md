@@ -48,8 +48,3 @@ cache. The direct plugin fixture supplies
 `@graphql-codegen/plugin-helpers`. The wrapper declares its own loader dependency.
 A standalone plugin installation with just GraphQL can still report a missing
 loader declaration.
-
-[TODO(#1014)](https://github.com/aws-amplify/amplify-codegen/pull/1014)
-Remove the workspace shim at `src/types/disposable-compat.d.ts` and this note
-when the repository moves from TypeScript 4.7.4 to 5.2.2. The shim is excluded
-from the published package. The consumer library setting still applies.
