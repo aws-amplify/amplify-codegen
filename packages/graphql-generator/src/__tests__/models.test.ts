@@ -50,6 +50,23 @@ describe.each(generators)('generateModels with', (generator) => {
       const models = await runGenerator(generator, options);
       expect(models).toMatchSnapshot();
     });
+
+    test('supports the identityPool auth provider with the default directives', async () => {
+      const options: GenerateModelsOptions = {
+        schema: `
+          type Todo @model @auth(rules: [{ allow: public, provider: identityPool }]) {
+            id: ID!
+            content: String
+          }`,
+        target: 'introspection',
+      };
+      const models = await runGenerator(generator, options);
+      const introspection = JSON.parse(Object.values(models)[0]);
+      const authAttribute = introspection.models.Todo.attributes.find((attribute: { type: string }) => attribute.type === 'auth');
+      expect(authAttribute.properties.rules).toEqual([
+        { allow: 'public', provider: 'identityPool', operations: ['create', 'update', 'delete', 'read'] },
+      ]);
+    });
   });
 
 targets.forEach(target => {
