@@ -1,7 +1,7 @@
 import { nspawn as spawn, getCLIPath, singleSelect, addCITags } from '..';
 import { KEY_DOWN_ARROW, AmplifyFrontend, ExecutionContext } from '../utils';
 import { amplifyRegions } from '../configure';
-import { v4 as uuid } from 'uuid';
+import { randomUUID } from 'crypto';
 
 const defaultSettings = {
   name: '\r',
@@ -468,7 +468,7 @@ export async function initProjectWithQuickstart(cwd: string, settings: any): Pro
 export function createRandomName() {
   const length = 20;
   const regExp = new RegExp('-', 'g');
-  return uuid()
+  return randomUUID()
     .replace(regExp, '')
     .substring(0, length);
 }
