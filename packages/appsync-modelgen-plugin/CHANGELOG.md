@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.16.0](https://github.com/aws-amplify/amplify-codegen/compare/@aws-amplify/appsync-modelgen-plugin@2.15.3...@aws-amplify/appsync-modelgen-plugin@2.16.0) (2026-12-24)
+
+### Bug Fixes
+
+- require graphql-directives with the identityPool auth provider ([#1042](https://github.com/aws-amplify/amplify-codegen/issues/1042)) ([bc546ca](https://github.com/aws-amplify/amplify-codegen/commit/bc546caf1877bb810ad24dbbffd43e35b555fdb9))
+
+### Features
+
+- **appsync-modelgen-plugin:** strict TS 5.2.2 + ESNext.Disposable, unknown scalar errors ([#1013](https://github.com/aws-amplify/amplify-codegen/issues/1013)) ([61eacfa](https://github.com/aws-amplify/amplify-codegen/commit/61eacfa3672e07cad2e3332d47d712fad80105c6)), closes [#1000](https://github.com/aws-amplify/amplify-codegen/issues/1000)
+
 ## [2.15.3](https://github.com/aws-amplify/amplify-codegen/compare/@aws-amplify/appsync-modelgen-plugin@2.15.2...@aws-amplify/appsync-modelgen-plugin@2.15.3) (2026-07-23)
 
 ### Bug Fixes
