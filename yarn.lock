@@ -517,10 +517,10 @@
   resolved "https://registry.npmjs.org/@aws-amplify/graphql-directives/-/graphql-directives-1.1.0.tgz#bc861ad1ddb9f7d0ee4694fe6c68734b912015f9"
   integrity sha512-rcGfm8DsnD7Em1wYgNoq7yO+cE22mM0ssFYRWnHGsZOMX9Lh25HP1Ympt633V+raaTK3ND0gAlbVLxXzCN8XOg==
 
-"@aws-amplify/graphql-directives@^1.0.1":
-  version "1.0.1"
-  resolved "https://registry.yarnpkg.com/@aws-amplify/graphql-directives/-/graphql-directives-1.0.1.tgz#8e78a7e6c4d936e80a7d1f6f2c9665d0b7b1552c"
-  integrity sha512-oUUQJU1syzUfU4P4z+fLDLklU9wmEZokgQOAKHBN5Szest/mDkjZEbG9VVBiMaQbq1Rw0jkRJmVU9WA1vxjT2A==
+"@aws-amplify/graphql-directives@^1.1.1":
+  version "1.1.1"
+  resolved "https://registry.npmjs.org/@aws-amplify/graphql-directives/-/graphql-directives-1.1.1.tgz#e20cb143027c863411f8bcb524e553beb1bb681f"
+  integrity sha512-CY+fd4HhXlUmKEfq4xcqqijxOeNwRY9D5Ia68wugqVawrCkeWyH+pECv+0bANwlxmqZoDRAcxJ7O/VHIEAOoog==
 
 "@aws-amplify/graphql-function-transformer@2.1.21":
   version "2.1.21"
