@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.6.1](https://github.com/aws-amplify/amplify-codegen/compare/@aws-amplify/graphql-types-generator@3.6.0...@aws-amplify/graphql-types-generator@3.6.1) (2026-12-24)
+
+### Bug Fixes
+
+- **graphql-types-generator:** remove babel 6 runtime chain ([#1012](https://github.com/aws-amplify/amplify-codegen/issues/1012)) ([b51f1be](https://github.com/aws-amplify/amplify-codegen/commit/b51f1be338450fe92ddc5481666d0bfaa8c283b4))
+
 # [3.6.0](https://github.com/aws-amplify/amplify-codegen/compare/@aws-amplify/graphql-types-generator@3.5.0...@aws-amplify/graphql-types-generator@3.6.0) (2024-04-25)
 
 ### Features
