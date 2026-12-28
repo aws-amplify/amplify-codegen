@@ -39,6 +39,9 @@ check_consumer() (
       const { dependencies } = require(wrapper + "/package.json");
       assert.ok(dependencies[plugin], "The wrapper must declare " + plugin);
       assert.strictEqual(fromWrapper.resolve(plugin), require.resolve(plugin));
+      // The wrapper declares the loader type itself, so the declarations must
+      // compile with no loader installed.
+      assert.throws(() => require.resolve("@graphql-tools/apollo-engine-loader/package.json"));
     '
   fi
   echo "Checking $name declarations"
@@ -60,7 +63,7 @@ JSON
 )
 
 # plugin-helpers references ApolloEngineOptions. Supply its types explicitly
-# here, while the wrapper install uses its own declared loader dependency.
+# here, while the wrapper ships its own declaration of that type.
 check_consumer plugin @graphql-tools/apollo-engine-loader@7.3.26 <<'TS'
 import { addToSchema, AppSyncModelPluginConfig } from '@aws-amplify/appsync-modelgen-plugin';
 const config: AppSyncModelPluginConfig = { directives: '' };
