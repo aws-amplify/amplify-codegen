@@ -45,6 +45,6 @@ Linux CI runs the same check after the unit tests. It installs local npm
 tarballs into temporary projects and needs registry access or a populated npm
 cache. The direct plugin fixture supplies
 `@graphql-tools/apollo-engine-loader` for the type import in
-`@graphql-codegen/plugin-helpers`. The wrapper declares its own loader dependency.
+`@graphql-codegen/plugin-helpers`. The wrapper declares that type itself.
 A standalone plugin installation with just GraphQL can still report a missing
 loader declaration.
