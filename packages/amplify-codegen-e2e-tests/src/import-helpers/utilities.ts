@@ -8,10 +8,10 @@ import { AuthProjectDetails, StorageProjectDetails } from '.';
 import { getBackendAmplifyMeta, getProjectMeta, getTeamProviderInfo } from '@aws-amplify/amplify-codegen-e2e-core';
 
 import _ from 'lodash';
-import { v4 as uuid } from 'uuid';
+import { randomUUID } from 'crypto';
 
 export const getShortId = (): string => {
-  const [shortId] = uuid().split('-');
+  const [shortId] = randomUUID().split('-');
 
   return shortId;
 };

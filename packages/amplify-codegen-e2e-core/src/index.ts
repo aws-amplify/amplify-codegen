@@ -2,7 +2,7 @@ import * as os from 'os';
 import * as path from 'path';
 import * as fs from 'fs-extra';
 import { spawnSync, execSync } from 'child_process';
-import { v4 as uuid } from 'uuid';
+import { randomUUID } from 'crypto';
 import * as ini from 'ini';
 import { pathManager } from '@aws-amplify/amplify-cli-core';
 import { getCommandPath, sleep } from './utils';
@@ -94,7 +94,7 @@ export async function createNewProjectDir(
 
 export const createTempDir = () => {
   const osTempDir = fs.realpathSync(os.tmpdir());
-  const tempProjectDir = path.join(osTempDir, amplifyTestsDir, uuid());
+  const tempProjectDir = path.join(osTempDir, amplifyTestsDir, randomUUID());
 
   fs.mkdirsSync(tempProjectDir);
 

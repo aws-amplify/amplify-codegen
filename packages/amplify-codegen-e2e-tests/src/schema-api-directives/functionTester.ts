@@ -1,5 +1,5 @@
 import path from 'path';
-import uuid from 'uuid';
+import { randomUUID } from 'crypto';
 import fs from 'fs-extra';
 import { amplifyPush, addFunction, addApi } from '@aws-amplify/amplify-codegen-e2e-core';
 
@@ -42,7 +42,7 @@ export async function addSimpleFunction(projectDir: string, testModule: any, fun
 
 export function randomizedFunctionName(functionName: string) {
   functionName = functionName.toLowerCase().replace(/[^0-9a-zA-Z]/gi, '');
-  const [shortId] = uuid().split('-');
+  const [shortId] = randomUUID().split('-');
   return `${functionName}${shortId}`;
 }
 
