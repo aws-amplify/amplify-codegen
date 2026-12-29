@@ -44,6 +44,10 @@
     "graphql-transformer-core": "^8.0.0"
   },
   "jest": {
+    "snapshotFormat": {
+      "escapeString": true,
+      "printBasicPrototype": true
+    },
     "collectCoverage": true,
     "coverageThreshold": {
       "global": {
@@ -56,7 +60,9 @@
       "clover",
       "text"
     ],
-    "testURL": "http://localhost",
+    "testEnvironmentOptions": {
+      "url": "http://localhost"
+    },
     "testRegex": "((\\.|/)(test|spec))\\.(jsx?|tsx?)$",
     "moduleFileExtensions": [
       "js",

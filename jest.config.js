@@ -1,3 +1,16 @@
+// Jest 29 treats coverage settings as global options in a multi-project run.
+const coverageThreshold = {};
+const projects = ['appsync-modelgen-plugin', 'graphql-docs-generator', 'graphql-types-generator'].map(name => {
+  const rootDir = `${__dirname}/packages/${name}`;
+  const { collectCoverage, coverageReporters, coverageThreshold: thresholds, ...project } = require(`./packages/${name}/package.json`).jest;
+  coverageThreshold[`${rootDir}/`] = thresholds.global;
+  // Match the AppSync package's TypeScript-only coverage scope for its generated validator.
+  if (name === 'appsync-modelgen-plugin') {
+    project.coveragePathIgnorePatterns = ['/node_modules/', '<rootDir>/src/validate-cjs\\.js$'];
+  }
+  return { rootDir, ...project };
+});
+
 module.exports = {
   preset: 'ts-jest',
   bail: false,
@@ -11,11 +24,7 @@ module.exports = {
   ],
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'core', 'node'],
   collectCoverage: true,
-  collectCoverageFrom: ['src/**/.(ts|tsx|js|jsx)$', '!src/**/*.test.(ts|tsx|js|jsx)$', '!src/**/*.d.ts'],
   coverageDirectory: 'coverage',
-  projects: [
-    '<rootDir>/packages/appsync-modelgen-plugin',
-    '<rootDir>/packages/graphql-docs-generator',
-    '<rootDir>/packages/graphql-types-generator'
-  ],
+  coverageThreshold,
+  projects,
 };
