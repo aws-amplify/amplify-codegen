@@ -12,6 +12,7 @@ describe('Model scalar defaults', () => {
 
     type Sample @model {
       id: ID!
+      label: String
       day: AWSDate!
       time: AWSTime
       scheduled: AWSDateTime
@@ -42,6 +43,47 @@ describe('Model scalar defaults', () => {
     expect(output).toMatch(/_values = .*\.toDouble\(\)/);
     expect(output).toContain("'days': _days?.map((e) => e.format()).toList()");
     expect(output).toContain("'stamps': _stamps?.map((e) => e.toSeconds()).toList()");
+  });
+
+  it('keeps Dart strings and IDs intact when temporal fields use primitive outputs', () => {
+    const scalars = Object.freeze({
+      AWSDate: 'String',
+      AWSTime: 'String',
+      AWSDateTime: Object.freeze({ input: 'DateInput', output: 'String' }),
+      AWSTimestamp: Object.freeze({ input: 'TimestampInput', output: 'int' }),
+    });
+    const output = pluginSync(schema, [], Object.freeze({ target: 'dart', scalars }));
+    expect(output).toContain("id = json['id'],");
+    expect(output).toContain("_label = json['label'],");
+    expect(output).toContain("_day = json['day'],");
+    expect(output).toContain("_days = json['days']?.cast<String>()");
+    expect(output).toContain("'id': id, 'label': _label, 'day': _day");
+    expect(output).toMatch(/_stamp = .*\.toInt\(\)/);
+    expect(output).toMatch(/_stamps = .*\.toInt\(\)/);
+    expect(output).toMatch(/_count = .*\.toInt\(\)/);
+    expect(output).not.toMatch(/\.(fromString|fromSeconds|format|toSeconds)\(/);
+  });
+
+  it('converts Dart numbers to the requested type when several scalars share it', () => {
+    const output = pluginSync(schema, [], { target: 'dart', scalars: { AWSTimestamp: 'double', Int: 'double' } });
+    expect(output).toMatch(/_stamp = .*\.toDouble\(\)/);
+    expect(output).toMatch(/_count = .*\.toDouble\(\)/);
+    expect(output).toMatch(/_value = .*\.toDouble\(\)/);
+    expect(output).toMatch(/_values = .*\.toDouble\(\)/);
+    expect(output).not.toMatch(/\.(fromSeconds|toSeconds|toInt)\(/);
+  });
+
+  it('keeps the wire format of each temporal scalar even when they share a custom Dart class', () => {
+    const output = pluginSync(schema, [], { target: 'dart', scalars: { AWSDate: 'Moment', AWSTimestamp: 'Moment' } });
+    expect(output).toContain("Moment.fromString(json['day'])");
+    expect(output).toContain("Moment.fromSeconds(json['stamp'])");
+    expect(output).toContain('Moment.fromString(e)');
+    expect(output).toContain('Moment.fromSeconds(e)');
+    expect(output).toContain("'day': _day?.format()");
+    expect(output).toContain("'stamp': _stamp?.toSeconds()");
+    expect(output).toContain("'stamps': _stamps?.map((e) => e.toSeconds()).toList()");
+    expect(output).toContain('_day!.format()');
+    expect(output).toContain('_stamp!.toString()');
   });
 
   it('preserves required and optional Swift types for temporal and numeric fields and lists', () => {

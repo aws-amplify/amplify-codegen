@@ -182,13 +182,13 @@ const handleExpiredTokenException = (): void => {
  */
 const testBucketStalenessFilter = (resource: Bucket): boolean => {
   const isTestResource = resource.Name.match(BUCKET_TEST_REGEX);
-  const isStaleResource = (Date.now() - resource.CreationDate.getMilliseconds()) > STALE_DURATION_MS;
+  const isStaleResource = (Date.now() - resource.CreationDate.getTime()) > STALE_DURATION_MS;
   return isTestResource && isStaleResource;
 };
 
 const testRoleStalenessFilter = (resource: Role): boolean => {
   const isTestResource = resource.RoleName.match(IAM_TEST_REGEX);
-  const isStaleResource = (Date.now() - resource.CreateDate.getMilliseconds()) > STALE_DURATION_MS;
+  const isStaleResource = (Date.now() - resource.CreateDate.getTime()) > STALE_DURATION_MS;
   return isTestResource && isStaleResource;
 };
 
@@ -200,15 +200,23 @@ const getOrphanS3TestBuckets = async (account: AWSAccountInfo): Promise<S3Bucket
   const listBucketResponse = await s3Client.send(new ListBucketsCommand({}));
   const staleBuckets = listBucketResponse.Buckets.filter(testBucketStalenessFilter);
   const bucketInfos = await Promise.all(
-    staleBuckets.map(async (staleBucket): Promise<S3BucketInfo> => {
-      const region = await getBucketRegion(account, staleBucket.Name);
-      return {
-        name: staleBucket.Name,
-        region,
-      };
+    staleBuckets.map(async (staleBucket): Promise<S3BucketInfo | undefined> => {
+      try {
+        const region = await getBucketRegion(account, staleBucket.Name);
+        return {
+          name: staleBucket.Name,
+          region,
+        };
+      } catch (e) {
+        // A test can delete its bucket between ListBuckets and GetBucketLocation.
+        if (isNoSuchBucketError(e)) {
+          return undefined;
+        }
+        throw e;
+      }
     }),
   );
-  return bucketInfos;
+  return bucketInfos.filter((bucketInfo): bucketInfo is S3BucketInfo => bucketInfo !== undefined);
 };
 
 /**
@@ -872,15 +880,17 @@ const cleanupAccount = async (account: AWSAccountInfo, accountIndex: number, fil
 
     const appPromises = AWS_REGIONS_TO_RUN_TESTS.map(region => getAmplifyApps(account, region, regionsEnabled));
     const stackPromises = AWS_REGIONS_TO_RUN_TESTS.map(region => getStacks(account, region, regionsEnabled));
-    const bucketPromise = getS3Buckets(account);
-    const orphanBucketPromise = getOrphanS3TestBuckets(account);
-    const orphanIamRolesPromise = getOrphanTestIamRoles(account);
-
-    const apps = (await Promise.all(appPromises)).flat();
-    const stacks = (await Promise.all(stackPromises)).flat();
-    const buckets = await bucketPromise;
-    const orphanBuckets = await orphanBucketPromise;
-    const orphanIamRoles = await orphanIamRolesPromise;
+    // Await every listing together so a rejection reaches the catch below instead of
+    // surfacing as an unhandled rejection while an earlier listing is still pending.
+    const [appsByRegion, stacksByRegion, buckets, orphanBuckets, orphanIamRoles] = await Promise.all([
+      Promise.all(appPromises),
+      Promise.all(stackPromises),
+      getS3Buckets(account),
+      getOrphanS3TestBuckets(account),
+      getOrphanTestIamRoles(account),
+    ]);
+    const apps = appsByRegion.flat();
+    const stacks = stacksByRegion.flat();
 
     const allResources = await mergeResourcesByCCIJob(apps, stacks, buckets, orphanBuckets, orphanIamRoles);
     const staleResources = _.pickBy(allResources, filterPredicate);
