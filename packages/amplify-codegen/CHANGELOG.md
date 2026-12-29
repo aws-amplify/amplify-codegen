@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.10.5](https://github.com/aws-amplify/amplify-codegen/compare/amplify-codegen@4.10.4...amplify-codegen@4.10.5) (2026-12-24)
+
+### Bug Fixes
+
+- require graphql-directives with the identityPool auth provider ([#1042](https://github.com/aws-amplify/amplify-codegen/issues/1042)) ([bc546ca](https://github.com/aws-amplify/amplify-codegen/commit/bc546caf1877bb810ad24dbbffd43e35b555fdb9))
+
 ## [4.10.4](https://github.com/aws-amplify/amplify-codegen/compare/amplify-codegen@4.10.3...amplify-codegen@4.10.4) (2026-07-23)
 
 ### Bug Fixes

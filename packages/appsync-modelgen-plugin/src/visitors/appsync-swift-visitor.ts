@@ -17,7 +17,7 @@ import {
 } from './appsync-visitor';
 import { AuthDirective, AuthStrategy } from '../utils/process-auth';
 import { printWarning } from '../utils/warn';
-import { SWIFT_SCALAR_MAP } from '../scalars';
+import { SWIFT_DEFAULT_SCALARS } from '../scalars';
 
 export interface RawAppSyncModelSwiftConfig extends RawAppSyncModelConfig {
   /**
@@ -51,7 +51,7 @@ export class AppSyncSwiftVisitor<
     schema: GraphQLSchema,
     rawConfig: TRawConfig,
     additionalConfig: Partial<TPluginConfig>,
-    defaultScalars: NormalizedScalarsMap = SWIFT_SCALAR_MAP,
+    defaultScalars: NormalizedScalarsMap = SWIFT_DEFAULT_SCALARS,
   ) {
     super(schema, rawConfig, additionalConfig, defaultScalars);
     this._parsedConfig.emitAuthProvider = rawConfig.emitAuthProvider || false;

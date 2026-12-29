@@ -166,6 +166,7 @@ function _testLinux {
   loadCacheFromLinuxBuildJob
   _setupNodeVersionLinux $AMPLIFY_NODE_VERSION
   yarn test-ci
+  yarn test:packed-types
 }
 
 function _testWindows {
