@@ -29,7 +29,7 @@
   "dependencies": {
     "@graphql-codegen/plugin-helpers": "^6.1.1",
     "@graphql-codegen/visitor-plugin-common": "^6.2.4",
-    "@graphql-tools/utils": "^11.0.0",
+    "@graphql-tools/utils": "^12.0.2",
     "chalk": "^3.0.0",
     "change-case": "^4.1.1",
     "graphql-transformer-common": "^4.25.1",
