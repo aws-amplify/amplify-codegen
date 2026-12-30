@@ -73,7 +73,7 @@
   "license": "Apache-2.0",
   "dependencies": {
     "lerna": "^5.1.6",
-    "tar": "^7.5.8"
+    "tar": "^7.5.24"
   },
   "workspaces": [
     "packages/*"
@@ -132,18 +132,18 @@
   "resolutions": {
     "**/@aws-amplify/amplify-codegen-e2e-tests/**/cookie": "^0.7.0",
     "**/@aws-amplify/amplify-codegen-e2e-tests/**/fast-xml-parser": "^4.4.1",
-    "**/@aws-sdk/xml-builder/**/fast-xml-parser": "5.3.8",
+    "**/@aws-sdk/xml-builder/**/fast-xml-parser": "5.12.2",
     "@smithy/config-resolver": "^4.4.0",
     "@octokit/plugin-paginate-rest": "^9.2.2",
     "@octokit/request": "^8.4.1",
     "@octokit/request-error": "^5.1.1",
     "aws-cdk-lib": "^2.189.1",
-    "axios": "^1.16.0",
+    "axios": "^1.22.0",
     "cross-fetch": "^2.2.6",
     "form-data": "^4.0.4",
     "glob-parent": "^6.0.2",
     "graphql": "15.8.0",
-    "handlebars": ">=4.7.9",
+    "handlebars": "^4.7.10",
     "**/codecov/**/js-yaml": "^3.14.2",
     "**/nx/**/js-yaml": "^4.1.1",
     "**/@aws-amplify/model-generator/**/immutable": "^4.3.9",
@@ -152,7 +152,7 @@
     "minimist": "^1.2.6",
     "node-fetch": "^2.6.7",
     "parse-url": "^8.1.0",
-    "tar": "^7.5.8",
+    "tar": "^7.5.24",
     "xml2js": "0.5.0",
     "tmp": "^0.2.4",
     "minimatch": "^3.1.3",
