@@ -126,6 +126,8 @@ export interface RawAppSyncModelConfig extends RawConfig {
    * @descriptions optional boolean which generates the list types to respect the nullability as defined in the schema
    */
   handleListNullabilityTransparently?: boolean;
+  /** Opt in to schema-defined item and list nullability for Dart value lists. */
+  preserveDartListNullability?: boolean;
   /**
    * @name usePipelinedTransformer
    * @type boolean
@@ -172,6 +174,7 @@ export interface ParsedAppSyncModelConfig extends ParsedConfig {
   isDataStoreEnabled?: boolean;
   isTimestampFieldsAdded?: boolean;
   handleListNullabilityTransparently?: boolean;
+  preserveDartListNullability?: boolean;
   usePipelinedTransformer?: boolean;
   transformerVersion?: number;
   respectPrimaryKeyAttributesOnConnectionField?: boolean;
@@ -312,6 +315,7 @@ export class AppSyncModelVisitor<
       isDataStoreEnabled: rawConfig.isDataStoreEnabled,
       isTimestampFieldsAdded: rawConfig.isTimestampFieldsAdded,
       handleListNullabilityTransparently: rawConfig.handleListNullabilityTransparently,
+      preserveDartListNullability: rawConfig.preserveDartListNullability,
       usePipelinedTransformer: rawConfig.usePipelinedTransformer,
       transformerVersion: rawConfig.transformerVersion,
       respectPrimaryKeyAttributesOnConnectionField: rawConfig.respectPrimaryKeyAttributesOnConnectionField,

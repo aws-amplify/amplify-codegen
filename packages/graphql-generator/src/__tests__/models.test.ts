@@ -51,6 +51,34 @@ describe.each(generators)('generateModels with', (generator) => {
       expect(models).toMatchSnapshot();
     });
 
+    test('Dart list item nullability is opt-in, including on embedded types', async () => {
+      const options: GenerateModelsOptions = {
+        target: 'dart',
+        schema: `
+          type Game @model { id: ID!, tiles: [Tile] }
+          type Tile { labels: [String] }
+        `,
+      };
+      const legacy = await runGenerator(generator, options);
+      expect(legacy['Game.dart']).toContain('List<Tile>? get tiles');
+      expect(legacy['Game.dart']).toContain('.where((e) => e != null)');
+      expect(legacy['Tile.dart']).toContain('List<String>? get labels');
+      expect(await runGenerator(generator, { ...options, preserveDartListNullability: false })).toEqual(legacy);
+
+      const enabled = await runGenerator(generator, { ...options, preserveDartListNullability: true });
+      expect(enabled['Game.dart']).toContain('List<Tile?>? get tiles');
+      expect(enabled['Tile.dart']).toContain('List<String?>? get labels');
+      const overrides = { ...options, handleListNullabilityTransparently: false };
+      expect(await runGenerator(generator, overrides)).toEqual(legacy);
+      expect(await runGenerator(generator, { ...overrides, preserveDartListNullability: true })).toEqual(enabled);
+    });
+
+    test('keeps Dart relationship lists unchanged', async () => {
+      const options: GenerateModelsOptions = { target: 'dart', schema: readSchema('blog-model.graphql') };
+      const legacy = await runGenerator(generator, options);
+      expect(await runGenerator(generator, { ...options, preserveDartListNullability: true })).toEqual(legacy);
+    });
+
     test('supports the identityPool auth provider with the default directives', async () => {
       const options: GenerateModelsOptions = {
         schema: `

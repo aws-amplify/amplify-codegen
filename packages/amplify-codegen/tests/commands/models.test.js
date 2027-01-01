@@ -123,6 +123,18 @@ describe('command-models-generates models in expected output path', () => {
     });
 
     if (frontend === 'flutter') {
+      it.each(['true', 'false'])('forwards the Dart list nullability override %s', async value => {
+        mockFs({
+          [path.join(MOCK_BACKEND_DIRECTORY, 'api', MOCK_PROJECT_NAME)]: {
+            'schema.graphql': 'type Game @model { id: ID!, tags: [String] }',
+          },
+        });
+        MOCK_CONTEXT.amplify.getProjectConfig.mockReturnValue({ frontend });
+        MOCK_CONTEXT.parameters.options['feature-flag:codegen.preserveDartListNullability'] = value;
+        const models = await generateModels(MOCK_CONTEXT, { writeToDisk: false });
+        expect(models.join('\n')).toContain(value === 'true' ? 'List<String?>? get tags' : 'List<String>? get tags');
+      });
+
       it(`${frontend}: Should print error when Amplify Flutter version < ${MINIMUM_SUPPORTED_VERSION_CONSTRAINT} and not generate any models`, async () => {
         validateAmplifyFlutterMinSupportedVersion.mockReturnValue(false);
         // mock the input and output file structure

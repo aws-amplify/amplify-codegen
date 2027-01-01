@@ -33,6 +33,8 @@ export type GenerateModelsOptions = {
   generateModelsForLazyLoadAndCustomSelectionSet?: boolean;
   addTimestampFields?: boolean;
   handleListNullabilityTransparently?: boolean;
+  /** Opt in to schema-defined item and list nullability for Dart value lists. */
+  preserveDartListNullability?: boolean;
 };
 
 export type GenerateStatementsOptions = {
