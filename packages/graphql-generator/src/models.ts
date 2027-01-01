@@ -26,6 +26,7 @@ function mapBuilderOptions(options: GenerateModelsOptions) {
     generateModelsForLazyLoadAndCustomSelectionSet = true,
     addTimestampFields = true,
     handleListNullabilityTransparently = true,
+    preserveDartListNullability = false,
   } = options;
 
   const parsedSchema = parse(schema);
@@ -42,6 +43,7 @@ function mapBuilderOptions(options: GenerateModelsOptions) {
       emitAuthProvider,
       generateIndexRules,
       handleListNullabilityTransparently,
+      preserveDartListNullability,
       usePipelinedTransformer: useExperimentalPipelinedTransformer,
       transformerVersion,
       respectPrimaryKeyAttributesOnConnectionField,

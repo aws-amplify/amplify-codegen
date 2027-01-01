@@ -31,6 +31,7 @@ export type GenerateModelsOptions = {
     generateModelsForLazyLoadAndCustomSelectionSet?: boolean;
     addTimestampFields?: boolean;
     handleListNullabilityTransparently?: boolean;
+    preserveDartListNullability?: boolean;
 };
 
 // @public (undocumented)

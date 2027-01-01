@@ -685,9 +685,11 @@ export class AppSyncModelDartVisitor<
   protected generateCopyWithModelFieldValuesMethod(model: CodeGenModel, declarationBlock: DartDeclarationBlock): void {
     // copyWithModelFieldValues
     const writableFields = this.getWritableFields(model, this.isCustomPKEnabled());
-    const copyParameters = writableFields.map(
-      field => `ModelFieldValue<${this.getNativeType(field)}${field.isNullable ? '?' : ''}>? ${this.getFieldName(field)}`,
-    );
+    const copyParameters = writableFields.map(field => {
+      // The wrapper can be omitted. Its value can clear only an optional list.
+      const canClear = this.preservesListNullability(field) ? field.isListNullable : field.isNullable;
+      return `ModelFieldValue<${this.getNativeType(field)}${canClear ? '?' : ''}>? ${this.getFieldName(field)}`;
+    });
     const copyParameterStr = `{\n${indentMultiline(copyParameters.join(',\n'))}\n}`;
     declarationBlock.addClassMethod(
       'copyWithModelFieldValues',
@@ -748,13 +750,14 @@ export class AppSyncModelDartVisitor<
               indent(`: null`),
             ].join('\n');
           }
-          //enum type
+          // Guard literal nulls before conversion so unknown enum names still fail.
+          const itemGuard = this.hasNullableItems(field) ? 'e == null ? null : ' : '';
           if (this.isEnumType(field)) {
             if (field.isList) {
               return [
                 `${fieldName} = json['${varName}'] is List`,
                 indent(`? (json['${varName}'] as List)`),
-                indent(`.map((e) => ${DART_AMPLIFY_CORE_TYPES.enumFromString}<${field.type}>(e, ${field.type}.values)!)`, 2),
+                indent(`.map((e) => ${itemGuard}${DART_AMPLIFY_CORE_TYPES.enumFromString}<${field.type}>(e, ${field.type}.values)!)`, 2),
                 indent(`.toList()`, 2),
                 indent(`: null`),
               ].join('\n');
@@ -765,13 +768,17 @@ export class AppSyncModelDartVisitor<
           if (this.isNonModelType(field)) {
             // list of non-model i.e. embeddedCollection
             if (field.isList) {
+              const preserve = this.preservesListNullability(field);
+              const guard =
+                preserve && !field.isNullable
+                  ? `e == null ? throw ${DART_AMPLIFY_CORE_TYPES.AmplifyCodeGenModelException}('Null item in ${varName}') : `
+                  : itemGuard;
+              const itemType = this.getNativeType({ ...field, isList: false });
               return [
                 `${fieldName} = json['${varName}'] is List`,
                 indent(`? (json['${varName}'] as List)`),
-                indent(`.where((e) => e != null)`, 2),
-                indent(`.map((e) => ${this.getNativeType({ ...field, isList: false })}.fromJson(new Map<String, dynamic>.from(${
-                  this.isNonModelType(field) ? "e['serializedData'] ?? e" : 'e'
-                })))`, 2),
+                preserve ? undefined : indent(`.where((e) => e != null)`, 2),
+                indent(`.map((e) => ${guard}${itemType}.fromJson(new Map<String, dynamic>.from(e['serializedData'] ?? e)))`, 2),
                 indent(`.toList()`, 2),
                 indent(`: null`),
               ]
@@ -788,31 +795,31 @@ export class AppSyncModelDartVisitor<
             ].join('\n');
           }
           //regular type
-          const fieldNativeType = this.getNativeType({ ...field, isList: false });
+          const fieldNativeType = this.scalarValueType(field);
           switch (scalarConversion(field.type, fieldNativeType)) {
             case 'formatted':
               return field.isList
                 ? `${fieldName} = (json['${varName}'] as ${this.getNullableTypeStr(
                     'List',
-                  )})?.map((e) => ${fieldNativeType}.fromString(e)).toList()`
+                  )})?.map((e) => ${itemGuard}${fieldNativeType}.fromString(e)).toList()`
                 : `${fieldName} = json['${varName}'] != null ? ${fieldNativeType}.fromString(json['${varName}']) : null`;
             case 'seconds':
               return field.isList
                 ? `${fieldName} = (json['${varName}'] as ${this.getNullableTypeStr(
                     'List',
-                  )})?.map((e) => ${fieldNativeType}.fromSeconds(e)).toList()`
+                  )})?.map((e) => ${itemGuard}${fieldNativeType}.fromSeconds(e)).toList()`
                 : `${fieldName} = json['${varName}'] != null ? ${fieldNativeType}.fromSeconds(json['${varName}']) : null`;
             case 'int':
               return field.isList
-                ? `${fieldName} = (json['${varName}'] as ${this.getNullableTypeStr('List')})?.map((e) => (e as num).toInt()).toList()`
+                ? `${fieldName} = (json['${varName}'] as ${this.getNullableTypeStr('List')})?.map((e) => ${itemGuard}(e as num).toInt()).toList()`
                 : `${fieldName} = (json['${varName}'] as ${this.getNullableTypeStr('num')})?.toInt()`;
             case 'double':
               return field.isList
-                ? `${fieldName} = (json['${varName}'] as ${this.getNullableTypeStr('List')})?.map((e) => (e as num).toDouble()).toList()`
+                ? `${fieldName} = (json['${varName}'] as ${this.getNullableTypeStr('List')})?.map((e) => ${itemGuard}(e as num).toDouble()).toList()`
                 : `${fieldName} = (json['${varName}'] as ${this.getNullableTypeStr('num')})?.toDouble()`;
             default:
               return field.isList
-                ? `${fieldName} = json['${varName}']?.cast<${fieldNativeType}>()`
+                ? `${fieldName} = json['${varName}']?.cast<${this.listItemType(fieldNativeType, field)}>()`
                 : `${fieldName} = json['${varName}']`;
           }
         })
@@ -843,13 +850,14 @@ export class AppSyncModelDartVisitor<
           }
           return `'${varName}': ${DART_AMPLIFY_CORE_TYPES.enumToString}(${fieldName})`;
         }
-        const fieldNativeType = this.getNativeType({ ...field, isList: false });
+        const fieldNativeType = this.scalarValueType(field);
+        const item = this.hasNullableItems(field) ? 'e?' : 'e';
         switch (scalarConversion(field.type, fieldNativeType)) {
           case 'formatted':
-            return field.isList ? `'${varName}': ${fieldName}?.map((e) => e.format()).toList()` : `'${varName}': ${fieldName}?.format()`;
+            return field.isList ? `'${varName}': ${fieldName}?.map((e) => ${item}.format()).toList()` : `'${varName}': ${fieldName}?.format()`;
           case 'seconds':
             return field.isList
-              ? `'${varName}': ${fieldName}?.map((e) => e.toSeconds()).toList()`
+              ? `'${varName}': ${fieldName}?.map((e) => ${item}.toSeconds()).toList()`
               : `'${varName}': ${fieldName}?.toSeconds()`;
           default:
             return `'${varName}': ${fieldName}`;
@@ -1200,6 +1208,34 @@ export class AppSyncModelDartVisitor<
     const primaryKeyField = this.getModelPrimaryKeyField(model);
     const { sortKeyFields } = primaryKeyField.primaryKeyInfo!;
     return [primaryKeyField, ...sortKeyFields];
+  }
+
+  // Relationship lists use their own pagination and serializedData decoders.
+  private preservesListNullability(field: CodeGenField): boolean {
+    return this.config.preserveDartListNullability === true && field.isList && !this.isModelType(field);
+  }
+
+  private hasNullableItems(field: CodeGenField): boolean {
+    return this.preservesListNullability(field) && field.isNullable;
+  }
+
+  // Custom scalar overrides may already end in '?'. Convert the underlying
+  // type, then take nullability from the schema for both declarations and casts.
+  private scalarValueType(field: CodeGenField): string {
+    const type = this.getNativeType({ ...field, isList: false });
+    return this.preservesListNullability(field) ? type.replace(/\?$/, '') : type;
+  }
+
+  private listItemType(type: string, field: CodeGenField): string {
+    if (!this.preservesListNullability(field)) return type;
+    const item = type.replace(/\?$/, '');
+    // In Dart, dynamic accepts null. Object is its non-nullable counterpart.
+    if (item === 'dynamic') return field.isNullable ? 'dynamic' : 'Object';
+    return field.isNullable ? this.getNullableTypeStr(item) : item;
+  }
+
+  protected getListType(type: string, field: CodeGenField): string {
+    return super.getListType(this.listItemType(type, field), field);
   }
 
   protected isFieldRequired(field: CodeGenField): boolean {

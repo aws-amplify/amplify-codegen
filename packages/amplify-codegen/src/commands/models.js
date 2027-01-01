@@ -273,6 +273,7 @@ async function generateModels(context, generateOptions = null) {
     generateModelsForLazyLoadAndCustomSelectionSet: readFeatureFlag(context, 'codegen.generateModelsForLazyLoadAndCustomSelectionSet'),
     addTimestampFields: readFeatureFlag(context, 'codegen.addTimestampFields'),
     handleListNullabilityTransparently: readFeatureFlag(context, 'codegen.handleListNullabilityTransparently'),
+    preserveDartListNullability: frontend === 'flutter' && readFeatureFlag(context, 'codegen.preserveDartListNullability'),
   });
 
   if (writeToDisk) {
